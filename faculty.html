@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Leadership & Faculty - Navgujarat BCA College</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="global-header" style="background: #111424;"></div> 
+
+    <section class="sub-header">
+        <div class="sub-header-title">
+            <h1>Our Leadership & Faculty</h1>
+            <p>Guided by experienced educators and industry veterans dedicated to shaping the next generation of IT leaders.</p>
+        </div>
+    </section>
+    
+    <section class="faculty-section" id="faculty">
+        <div class="faculty-container">
+            
+            <div class="faculty-card principal-card">
+                <div class="faculty-badge">Head of Institution</div>
+                <div class="faculty-img-wrap">
+                    <img src="images/principal.jpeg" alt="Principal Photo" onerror="this.src='https://placehold.co/300x350/f5f7f8/a3a3a3?text=Principal'">
+                </div>
+                <div class="faculty-info">
+                    <h3>Er. Devrajsinh Jadav</h3>
+                    <p class="designation">I/C Principal</p>
+                    <p class="qualification">M.E. in Computer Engineering, GSET</p>
+                    <div class="faculty-decor"></div>
+                    <p class="faculty-bio">Leading Navgujarat BCA College with a commitment to academic excellence and student-centric technological growth since its foundational milestones.</p>
+                </div>
+            </div>
+
+            <div class="faculty-grid">
+                <div class="faculty-card">
+                    <div class="faculty-img-wrap">
+                        <img src="images/f1.jpeg" alt="Faculty Photo" onerror="this.src='https://placehold.co/300x320/f5f7f8/a3a3a3?text=Faculty+Member'">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Prof. Maharshi Darji</h3>
+                        <p class="designation">Assistant Professor</p>
+                        <p class="qualification">M.Sc. (IT)</p>
+                    </div>
+                </div>
+
+                <div class="faculty-card">
+                    <div class="faculty-img-wrap">
+                        <img src="images/f2.jpeg" alt="Faculty Photo" onerror="this.src='https://placehold.co/300x320/f5f7f8/a3a3a3?text=Faculty+Member'">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Prof. Anjali Nimavat</h3>
+                        <p class="designation">Assistant Professor</p>
+                        <p class="qualification">M.C.A</p>
+                    </div>
+                </div>
+
+                <div class="faculty-card">
+                    <div class="faculty-img-wrap">
+                        <img src="images/f3.jpeg" alt="Faculty Photo" onerror="this.src='https://placehold.co/300x320/f5f7f8/a3a3a3?text=Faculty+Member'">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Mr. Siddharajsinh Vaghela</h3>
+                        <p class="designation">Lab In-Charge</p>
+                        <p class="qualification">B.C.A</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="global-footer"></div>
+
+    <script>
+        async function loadComponents() {
+            try {
+                const headerResponse = await fetch('header.html');
+                document.getElementById('global-header').innerHTML = await headerResponse.text();
+
+                const footerResponse = await fetch('footer.html');
+                document.getElementById('global-footer').innerHTML = await footerResponse.text();
+                
+                setTimeout(() => {
+                    const menuLinks = document.querySelectorAll('#navLinks ul li a');
+                    menuLinks.forEach(link => {
+                        if(link.getAttribute('href') === 'faculty.html') {
+                            link.classList.add('active-link');
+                        }
+                    });
+                }, 50);
+            } catch (error) {
+                console.error("Component Loader Error:", error);
+            }
+        }
+        loadComponents();
+
+        function toggleMenu(){
+            var navLinks = document.getElementById("navLinks");
+            if (navLinks) {
+                navLinks.classList.toggle("active");
+            }
+        }
+    </script>
+</body>
+</html>
